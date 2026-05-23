@@ -1,0 +1,30 @@
+class PageIterator:
+    def __init__(self, data, page_size):
+        self.data = data
+        self.page_size = page_size
+        self.current = 0
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current >= len(self.data):
+            raise StopIteration
+
+
+        start = self.current
+        end = start + self.page_size
+        page = self.data[start:end]
+
+
+        self.current = end
+        return page
+
+
+
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+iterator = PageIterator(numbers, 3)
+
+for page in iterator:
+    print(page)
